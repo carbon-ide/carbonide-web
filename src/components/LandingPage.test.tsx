@@ -41,8 +41,9 @@ describe("LandingPage", () => {
       expect(link).toHaveAttribute("href", githubSourceUrl);
     }
     expect(screen.queryByText(/get early access/i)).not.toBeInTheDocument();
-    expect(screen.queryByRole("form")).not.toBeInTheDocument();
+    expect(document.querySelector("form")).toBeNull();
     expect(document.querySelector("input")).toBeNull();
+    expect(document.querySelector("textarea")).toBeNull();
     expect(document.body.textContent).not.toMatch(/mailto:/i);
     expect(document.body.textContent).not.toMatch(/waitlist/i);
   });
