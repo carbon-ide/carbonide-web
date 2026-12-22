@@ -1,0 +1,486 @@
+.frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.scaled {
+  transform-origin: top left;
+}
+
+.still {
+  display: flex;
+  flex-direction: column;
+  width: 1440px;
+  height: 810px;
+  background: var(--color-bg);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 9px;
+  background: var(--color-panel);
+}
+
+.topBrand {
+  font-size: 9.75px;
+  font-weight: 500;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.spacer {
+  flex: 1 0 0;
+  min-width: 1px;
+}
+
+.search {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  width: 201px;
+  padding: 4.5px 6px;
+  background: var(--color-sunken);
+  border: 0.75px solid var(--color-stroke);
+  border-radius: 6px;
+  color: var(--color-text-weak);
+  font-size: 9.75px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4.5px 6px;
+  background: var(--color-panel);
+}
+
+.iconHit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 4.5px;
+}
+
+.iconHitRaised {
+  background: var(--color-raised);
+}
+
+.toolbarSep {
+  width: 0.75px;
+  height: 15px;
+  background: var(--color-stroke);
+}
+
+.cmdk {
+  position: absolute;
+  left: 1257px;
+  top: 12px;
+  font-size: 9px;
+  color: var(--color-text-weak);
+  white-space: nowrap;
+}
+
+.mid {
+  display: flex;
+  flex: 1 0 0;
+  min-height: 1px;
+  background: var(--color-bg);
+}
+
+.canvas {
+  position: relative;
+  flex: 1 0 0;
+  min-width: 1px;
+  background: var(--color-sunken);
+  overflow: hidden;
+}
+
+.tabs {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  width: 1125px;
+  height: 27px;
+  padding-right: 6px;
+  background: var(--color-panel);
+  border-top: 0.75px solid var(--color-stroke);
+  border-bottom: 0.75px solid var(--color-stroke);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 4.5px;
+  height: 27px;
+  padding: 0 6px 0 7.5px;
+  color: var(--color-text-weak);
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.tabSelected {
+  background: var(--color-raised);
+  color: var(--color-text);
+}
+
+.tabOverflow {
+  display: flex;
+  align-items: center;
+  gap: 1.5px;
+}
+
+.graph {
+  position: absolute;
+  inset: 0;
+}
+
+.node {
+  position: absolute;
+  width: 160.5px;
+}
+
+.nodeCity {
+  left: 33.75px;
+  top: 63px;
+  height: 42px;
+}
+
+.nodeGeocode {
+  left: 380.25px;
+  top: 63px;
+  height: 40.5px;
+}
+
+.nodeHourly {
+  left: 380.25px;
+  top: 264.75px;
+  height: 40.5px;
+}
+
+.nodeRetry {
+  left: 33.75px;
+  top: 458.25px;
+  height: 40.5px;
+}
+
+.nodeForecast {
+  left: 727.5px;
+  top: 63px;
+  height: 40.5px;
+}
+
+.nodeRespond {
+  left: 727.5px;
+  top: 269.25px;
+  height: 34.5px;
+}
+
+.nodeCard {
+  position: absolute;
+  left: 5.25px;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 150px;
+  border: 1.125px solid;
+}
+
+.nodeCity .nodeCard {
+  border-width: 0.75px;
+}
+
+.nodeTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 4.5px;
+}
+
+.fnBadge {
+  display: inline-flex;
+  padding: 1.5px 5.25px;
+  border: 0.75px solid var(--color-primary);
+  border-radius: 6px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 8.25px;
+  font-weight: 500;
+}
+
+.nodeTitle {
+  font-size: 9.75px;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.nodeMeta {
+  font-family: var(--font-code), var(--font-jetbrains), monospace;
+  font-size: 8.25px;
+  white-space: nowrap;
+}
+
+.portIn,
+.portOut {
+  position: absolute;
+}
+
+.portIn {
+  left: 0;
+  top: 15.75px;
+}
+
+.portOut {
+  left: 150px;
+  top: 15.75px;
+}
+
+.nodeGeocode .portIn,
+.nodeGeocode .portOut,
+.nodeHourly .portIn,
+.nodeHourly .portOut,
+.nodeRetry .portIn,
+.nodeRetry .portOut,
+.nodeForecast .portIn,
+.nodeForecast .portOut {
+  top: 15px;
+}
+
+.nodeRespond .portIn,
+.nodeRespond .portOut {
+  top: 12px;
+}
+
+.edgeCityGeocode {
+  position: absolute;
+  left: 189px;
+  top: 83.25px;
+}
+
+.edgeGeocodeForecast {
+  position: absolute;
+  left: 535.5px;
+  top: 83.25px;
+}
+
+.edgeForecastRespond {
+  position: absolute;
+  left: 732.75px;
+  top: 83.25px;
+}
+
+.edgeGeocodeHourly {
+  position: absolute;
+  left: 360.75px;
+  top: 83.25px;
+}
+
+.edgeHourlyRespond {
+  position: absolute;
+  left: 535.5px;
+  top: 285px;
+}
+
+.edgeRetryForecast {
+  position: absolute;
+  left: 189px;
+  top: 42px;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  width: 315px;
+  background: var(--color-panel);
+  border-left: 0.75px solid var(--color-stroke);
+  overflow: hidden;
+}
+
+.chatHeader {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  border-top: 0.75px solid var(--color-stroke);
+  border-bottom: 0.75px solid var(--color-stroke);
+}
+
+.chatTab {
+  display: flex;
+  align-items: center;
+  gap: 4.5px;
+  height: 100%;
+  padding: 0 7.5px;
+  color: var(--color-text-weak);
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.chatTabSelected {
+  background: var(--color-raised);
+  color: var(--color-text);
+  padding: 0 6px 0 7.5px;
+}
+
+.chatBody {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: 7.5px;
+  min-height: 1px;
+  padding: 9px 9px 0;
+}
+
+.userMessage {
+  padding: 6px 7.5px;
+  border-radius: 6px;
+  background: var(--color-raised);
+  color: var(--color-text);
+  font-size: 9.75px;
+}
+
+.working {
+  font-size: 8.25px;
+  color: var(--color-text-weak);
+}
+
+.agentMessage {
+  font-size: 9.75px;
+  color: var(--color-text);
+}
+
+.composerWrap {
+  padding: 6px 9px 9px;
+}
+
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7.5px 6px 6px 7.5px;
+  border: 0.75px solid var(--color-stroke);
+  border-radius: 6px;
+  background: var(--color-raised);
+  color: var(--color-text-weak);
+  font-size: 9.75px;
+}
+
+.composerControls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 8.25px;
+}
+
+.send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 4.5px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 9.75px;
+  font-weight: 500;
+}
+
+.bottom {
+  height: 123px;
+  background: var(--color-panel);
+  border-top: 0.75px solid var(--color-stroke);
+  overflow: hidden;
+}
+
+.console {
+  display: flex;
+  flex-direction: column;
+  height: 122.25px;
+  background: var(--color-sunken);
+  border-radius: 6px;
+}
+
+.consoleHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 27px;
+  padding: 3px 6px 0 9px;
+  background: var(--color-panel);
+}
+
+.consoleTab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5px 7.5px 9px;
+  font-size: 9.75px;
+  font-weight: 500;
+  color: var(--color-text-weak);
+}
+
+.consoleTabSelected {
+  gap: 3px;
+  padding-bottom: 4.5px;
+  color: var(--color-text);
+  border-bottom: 1.5px solid var(--color-text);
+}
+
+.consoleBody {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 1px;
+  padding: 9px;
+  border-top: 0.75px solid var(--color-stroke);
+  background: var(--color-sunken);
+  font-family: var(--font-code), var(--font-jetbrains), monospace;
+  font-size: 9px;
+  line-height: 13.5px;
+  white-space: pre-wrap;
+}
+
+.consoleWeak {
+  color: var(--color-text-weak);
+}
+
+.footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10.5px;
+  height: 18px;
+  padding: 0 7.5px;
+  background: var(--color-panel);
+  font-size: 8.25px;
+  color: var(--color-text);
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0.75px;
+  background: var(--color-stroke);
+}
+
+.footerWeak {
+  color: var(--color-text-weak);
+}
