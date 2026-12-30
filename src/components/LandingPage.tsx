@@ -371,15 +371,15 @@ export function LandingPage() {
               <g stroke="var(--dim)" strokeWidth="1.5">
                 <path
                   d="M62 178L82 168L94 178L90 188H54ZM138 178L118 168L106 178L110 188H146Z"
-                  fill="#8fb3ff"
+                  fill="#9a9a9a"
                 />
                 <path
                   d="M50 82L36 108L28 146L42 142L54 122ZM150 92L176 70L190 40L174 42L144 70Z"
-                  fill="#343d57"
+                  fill="#3d3d3d"
                 />
                 <path
                   d="M100 14L132 26L146 56L154 100L150 150L128 176H72L50 150L46 100L54 56L68 26Z"
-                  fill="#1b2030"
+                  fill="#1c1c1c"
                 />
               </g>
               <path
@@ -388,15 +388,15 @@ export function LandingPage() {
               />
               <path
                 d="M100 104L130 92L140 122L134 150L118 168H100Z"
-                fill="#cbd8f3"
+                fill="#d4d4d4"
               />
               <path
                 d="M100 50L118 38L134 52L132 76L116 90H84L68 76L66 52L82 38Z"
                 fill="#fff"
               />
-              <path d="M77 54H89V66H77ZM111 54H123V66H111Z" fill="#101114" />
-              <path d="M100 64L114 74L100 88L86 74Z" fill="#8fb3ff" />
-              <path d="M86 74H114L100 88Z" fill="#5e8cf0" />
+              <path d="M77 54H89V66H77ZM111 54H123V66H111Z" fill="#111111" />
+              <path d="M100 64L114 74L100 88L86 74Z" fill="#9a9a9a" />
+              <path d="M86 74H114L100 88Z" fill="#6e6e6e" />
             </svg>
             <fieldset>
               <legend>install</legend>

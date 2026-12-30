@@ -3,7 +3,7 @@ export function Logo() {
     <>
       <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
         <path d="M8 32L30 8H56L45 20H35L24 32Z" fill="currentColor" />
-        <path d="M8 32L30 56H56L45 44H35L24 32Z" fill="var(--acc)" />
+        <path d="M8 32L30 56H56L45 44H35L24 32Z" fill="var(--fold)" />
       </svg>
       <svg width="107" height="24" viewBox="0 0 446 100" aria-hidden="true">
         <path

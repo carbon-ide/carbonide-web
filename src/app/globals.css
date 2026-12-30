@@ -1,15 +1,17 @@
 :root {
   color-scheme: dark;
-  --bg: light-dark(#f5f7fc, #0d0f15);
-  --pan: light-dark(#fff, #12151d);
-  --ink: light-dark(#151821, #e6eaf4);
-  --dim: light-dark(#555f78, #98a3bd);
-  --line: light-dark(#c6d0e4, #2c3346);
-  --acc: light-dark(#1d4fc4, #8fb3ff);
-  --grn: light-dark(#0b7049, #74d6a5);
-  --red: light-dark(#b82b38, #ff9c9c);
-  --add: light-dark(#d9f1e4, #12322a);
-  --del: light-dark(#fbe0e1, #3a1a21);
+  --bg: light-dark(#fafafa, #0a0a0a);
+  --pan: light-dark(#ffffff, #111111);
+  --ink: light-dark(#111111, #ededed);
+  --dim: light-dark(#5c5c5c, #a0a0a0);
+  --line: light-dark(#d0d0d0, #2e2e2e);
+  --acc: light-dark(#000000, #ffffff);
+  --grn: var(--ink);
+  --red: var(--dim);
+  /* The second tone of the logo and of the text penguin. */
+  --fold: light-dark(#8a8a8a, #7a7a7a);
+  --add: light-dark(#e4e4e4, #2b2b2b);
+  --del: light-dark(#f4f4f4, #171717);
 }
 html[data-mode="light"] {
   color-scheme: light;
@@ -197,8 +199,8 @@ button:hover,
   border-color: var(--ink);
 }
 .main:hover {
-  background: var(--acc);
-  border-color: var(--acc);
+  background: var(--dim);
+  border-color: var(--dim);
 }
 button:disabled {
   opacity: 0.35;
@@ -282,8 +284,11 @@ h1::after {
   line-height: 1;
   padding: 22px 30px 26px;
 }
-#pg .w {
+#pg .b {
   color: var(--dim);
+}
+#pg .w {
+  color: var(--fold);
 }
 #pg .k,
 #pg .f,
@@ -519,6 +524,13 @@ s {
   min-height: 32px;
   padding: 0 11px;
   border-radius: 99px;
+}
+#code .del {
+  color: var(--dim);
+}
+.p0 #code .del,
+.p1 #code .del {
+  color: inherit;
 }
 /* sections */
 .pad {
