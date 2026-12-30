@@ -9,7 +9,9 @@ Marketing landing (and future cloud surface) for [Carbonide](https://carbonide.d
 
 ## Stack
 
-Next.js App Router, TypeScript, CSS modules. No Tailwind.
+Next.js App Router, TypeScript, one plain stylesheet (`src/app/globals.css`). No Tailwind.
+
+The page is rendered on the server. `src/lib/landing.ts` adds the demo, its shell, the penguin and the mode button in the browser.
 
 ## Develop
 
@@ -21,12 +23,12 @@ npm test
 
 ## Fonts
 
-Titles and UI use Switzer via the documented Fontshare CSS API. JetBrains Mono loads through `next/font`. Switzer is ITF Free Font License closed-source software: self-hosting is allowed for this site, but committing the font files into this public repository would redistribute them. The Fontshare load is the documented path.
+Spline Sans Mono, loaded through `next/font`, so the site serves the font itself.
 
 ## Calls to action
 
-Carbonide is open source from day 1. The primary button is **View on GitHub** and links to https://github.com/carbon-ide, because the public product source is split across more than one repo. **See how it works** scrolls to the below-fold sections. Do not add a waitlist, email capture, or form. There is no early access.
+Carbonide is open source from day 1. The primary button is **View on GitHub** and links to https://github.com/carbon-ide/carbonide-app. **See how it works** scrolls down the page. Do not add a waitlist, email capture, or early access. The only form is the shell of the demo, which sends nothing.
 
-## Status
+## Deploy
 
-Foundation C2 landing from the locked Figma frames. Deploy is C3 and is not part of this change.
+Vercel, project `carbonide-web`.

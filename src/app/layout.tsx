@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import { Spline_Sans_Mono } from "next/font/google";
 import "./globals.css";
 
-const jetbrainsMono = JetBrains_Mono({
+const mono = Spline_Sans_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -19,16 +19,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={jetbrainsMono.variable} data-theme="graphite">
-      <head>
-        <link rel="preconnect" href="https://api.fontshare.com" />
-        <link rel="preconnect" href="https://cdn.fontshare.com" />
-        {/* Documented Fontshare load. ITF FFL allows the API for the site; do not vendor the closed-source files in this public repo. */}
-        <link
-          href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={mono.variable} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

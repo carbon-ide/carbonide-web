@@ -1,50 +1,81 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { githubRepoUrl } from "@/lib/copy";
 import { LandingPage } from "./LandingPage";
-import { githubSourceUrl, landingCopy } from "@/lib/copy";
+
+const type = (command: string) => {
+  const input = screen.getByRole("textbox", { name: "Type a command" });
+  fireEvent.change(input, { target: { value: command } });
+  fireEvent.submit(input);
+};
+const shell = () => screen.getByRole("log", { name: "Shell output" });
 
 describe("LandingPage", () => {
-  it("renders the locked hero copy and both buttons", () => {
-    render(<LandingPage />);
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.stubGlobal("matchMedia", () => ({ matches: false }));
+    delete document.documentElement.dataset.mode;
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
 
+  it("shows the headline and links to the repository", () => {
+    render(<LandingPage />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      landingCopy.headline,
+      "Keep up with your agents",
     );
-    expect(screen.getAllByText(landingCopy.brand).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(landingCopy.supporting).length).toBeGreaterThan(0);
-    expect(
-      screen.getAllByRole("link", { name: landingCopy.primaryCta }),
-    ).toHaveLength(2);
-    expect(
-      screen.getByRole("link", { name: landingCopy.secondaryCta }),
-    ).toBeInTheDocument();
+    for (const link of screen.getAllByRole("link", { name: "View on GitHub" }))
+      expect(link).toHaveAttribute("href", githubRepoUrl);
   });
 
-  it("scrolls See how it works to the below-fold section", () => {
+  it("points every link inside the page at a part that exists", () => {
     render(<LandingPage />);
-
-    const link = screen.getByRole("link", { name: landingCopy.secondaryCta });
-    expect(link).toHaveAttribute("href", `#${landingCopy.howItWorksId}`);
-    expect(document.getElementById(landingCopy.howItWorksId)).not.toBeNull();
-    expect(
-      screen.getByRole("heading", { name: landingCopy.manifestoLine }),
-    ).toBeInTheDocument();
+    for (const link of document.querySelectorAll('a[href^="#"]'))
+      expect(document.querySelector(link.getAttribute("href")!)).not.toBeNull();
   });
 
-  it("links View on GitHub to the public Carbonide org and omits early access", () => {
+  it("accepts the change once", () => {
     render(<LandingPage />);
+    type("accept");
+    expect(shell()).toHaveTextContent("accepted. 1 file changed");
+    expect(screen.getByRole("button", { name: "Accept" })).toBeDisabled();
+    type("discard");
+    expect(shell()).toHaveTextContent("nothing to discard. type run");
+  });
 
-    const githubLinks = screen.getAllByRole("link", {
-      name: landingCopy.primaryCta,
-    });
-    for (const link of githubLinks) {
-      expect(link).toHaveAttribute("href", githubSourceUrl);
-    }
-    expect(screen.queryByText(/get early access/i)).not.toBeInTheDocument();
-    expect(document.querySelector("form")).toBeNull();
-    expect(document.querySelector("input")).toBeNull();
-    expect(document.querySelector("textarea")).toBeNull();
-    expect(document.body.textContent).not.toMatch(/mailto:/i);
-    expect(document.body.textContent).not.toMatch(/waitlist/i);
+  it("runs the agent again up to the review", () => {
+    render(<LandingPage />);
+    type("discard");
+    type("run");
+    type("accept");
+    expect(shell()).toHaveTextContent("the agent is still working");
+    act(() => vi.advanceTimersByTime(8000));
+    expect(screen.getByRole("button", { name: "Accept" })).toBeEnabled();
+  });
+
+  it("answers cat, unknown commands and built-in object names", () => {
+    render(<LandingPage />);
+    type("cat button");
+    expect(shell()).toHaveTextContent("components/Button.tsx");
+    type("constructor");
+    expect(shell()).toHaveTextContent("constructor: not a command here");
+  });
+
+  it("switches between dark and light", () => {
+    render(<LandingPage />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Switch light or dark" }),
+    );
+    expect(document.documentElement.dataset.mode).toBe("light");
+    type("theme");
+    expect(document.documentElement.dataset.mode).toBe("dark");
+  });
+
+  it("stops its timers when it leaves the page", () => {
+    const { unmount } = render(<LandingPage />);
+    unmount();
+    expect(vi.getTimerCount()).toBe(0);
   });
 });
