@@ -11,7 +11,15 @@ Marketing landing (and future cloud surface) for [Carbonide](https://carbonide.d
 
 Next.js App Router, TypeScript, one plain stylesheet (`src/app/globals.css`). No Tailwind.
 
-The page is rendered on the server. `src/lib/landing.ts` adds the demo, its shell, the penguin and the mode button in the browser.
+The page is rendered on the server and comes to life in the browser.
+
+| File | What it does |
+|------|--------------|
+| `src/lib/ice.ts` | Draws the ice and the penguin as text |
+| `src/lib/features.ts` | The six features: name, note, place, and `soon` for the ones that are not in the app yet |
+| `src/lib/architect.ts` | The steps of "You are the architect": what is asked, planned and built |
+
+When a feature marked `soon` ships, remove the mark in `features.ts` and, for the preview, next to the heading of the architect part.
 
 ## Develop
 
@@ -27,7 +35,7 @@ Spline Sans Mono, loaded through `next/font`, so the site serves the font itself
 
 ## Calls to action
 
-Carbonide is open source from day 1. The primary button is **View on GitHub** and links to https://github.com/carbon-ide/carbonide-app. **See how it works** scrolls down the page. Do not add a waitlist, email capture, or early access. The only form is the shell of the demo, which sends nothing.
+Carbonide is open source from day 1. The primary button is **View on GitHub** and links to https://github.com/carbon-ide/carbonide-app. **See how it works** scrolls down the page. Do not add a waitlist, email capture, or early access. The only form is the shell in the hero, which sends nothing.
 
 ## Deploy
 
