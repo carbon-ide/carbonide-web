@@ -11,6 +11,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Carbonide",
   description: "See every agent’s work on one live graph, as it happens.",
+  twitter: { creator: "@Lejio1" },
 };
 
 export default function RootLayout({
