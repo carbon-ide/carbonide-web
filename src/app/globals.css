@@ -23,6 +23,10 @@ html {
   background: var(--bg);
 }
 body {
+  --edge: clamp(32px, 3.4vw, 64px);
+  --edge-y: 32px;
+  --frame: 1264px;
+  padding: var(--edge-y) 0;
   margin: 0;
   background: var(--bg);
   color: var(--ink);
@@ -75,7 +79,8 @@ a:hover {
   text-decoration-color: var(--acc);
 }
 .in {
-  max-width: 1264px;
+  width: calc(100% - 2 * var(--edge));
+  max-width: var(--frame);
   margin: 0 auto;
   padding: 0 32px;
   border: solid var(--line);
@@ -87,8 +92,47 @@ header,
 footer {
   border-bottom: 1px solid var(--line);
 }
-section > .in::before,
-section > .in::after {
+header,
+footer {
+  position: relative;
+}
+header {
+  border-top: 1px solid var(--line);
+}
+/* The frame lines run on to the top and bottom of the page. */
+header::before,
+footer::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  inset-inline: 0;
+  bottom: calc(100% + 1px);
+  width: calc(100% - 2 * var(--edge));
+  max-width: var(--frame);
+  height: var(--edge-y);
+  margin: 0 auto;
+  border: solid var(--line);
+  border-width: 0 1px;
+}
+footer::after {
+  top: calc(100% + 1px);
+  bottom: auto;
+}
+/* Two marks, one at each end of the line above the footer. */
+footer::before {
+  content: "+ +";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  translate: -50% 0;
+  width: calc(min(100% - 2 * var(--edge), var(--frame)) + 12px);
+  text-align-last: justify;
+  line-height: 26px;
+  color: var(--dim);
+  font-size: 18px;
+}
+.in::before,
+.in::after {
   content: "+";
   position: absolute;
   top: -13px;
@@ -96,11 +140,16 @@ section > .in::after {
   color: var(--dim);
   font-size: 18px;
 }
-section > .in::before {
+.in::before {
   left: -6px;
 }
-section > .in::after {
+.in::after {
   right: -6px;
+}
+footer .in::before,
+footer .in::after {
+  top: auto;
+  bottom: -13px;
 }
 :focus-visible {
   outline: 2px solid var(--acc);
@@ -566,9 +615,6 @@ dd {
 .end .cta {
   padding: 10px 22px 0;
 }
-footer {
-  border: 0;
-}
 footer .in {
   display: flex;
   flex-wrap: wrap;
@@ -580,12 +626,6 @@ footer .in {
 }
 footer .logo {
   margin-right: auto;
-}
-@media (max-width: 1300px) {
-  section > .in::before,
-  section > .in::after {
-    display: none;
-  }
 }
 @media (max-width: 1279px) {
   .demo {
@@ -600,6 +640,18 @@ footer .logo {
   }
 }
 @media (max-width: 960px) {
+  body {
+    --edge: 0px;
+    --edge-y: 0px;
+  }
+  header {
+    border-top: 0;
+  }
+  header::before,
+  footer::before,
+  footer::after {
+    display: none;
+  }
   .chips button,
   .act button {
     min-height: 44px;
@@ -609,8 +661,8 @@ footer .logo {
     padding: 0 20px;
     border: 0;
   }
-  section > .in::before,
-  section > .in::after {
+  .in::before,
+  .in::after {
     display: none;
   }
   .hero,
@@ -700,8 +752,8 @@ footer .logo {
 }
 /* 1080p: one part per screen */
 @media (min-width: 1600px) {
-  .in {
-    max-width: 1760px;
+  body {
+    --frame: 1760px;
   }
   h2 {
     font-size: 56px;
@@ -709,13 +761,13 @@ footer .logo {
   #top > .in {
     display: flex;
     flex-direction: column;
-    min-height: calc(100svh - 70px);
+    min-height: calc(100svh - 71px - var(--edge-y));
   }
   .hero {
     padding: 26px 0 24px;
   }
   h1 {
-    font-size: 88px;
+    font-size: min(88px, 5.1vw);
     white-space: nowrap;
   }
   .sub {
@@ -807,7 +859,7 @@ footer .logo {
     font-size: 16px;
   }
   #get > .in {
-    min-height: calc(100svh - 82px);
+    min-height: calc(100svh - 82px - var(--edge-y));
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -826,6 +878,9 @@ footer .logo {
   }
 }
 @media (min-width: 1600px) and (max-height: 1039px) {
+  body {
+    --edge-y: 24px;
+  }
   .hero {
     padding: 18px 0 16px;
   }
