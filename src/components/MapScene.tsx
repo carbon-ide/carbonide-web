@@ -4,7 +4,7 @@ import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { bars, faces, length, line } from "@/lib/iso";
 import { cards, links, reach, scenes } from "@/lib/map";
 
-/** How long each agent works before the next one starts, in milliseconds. */
+/** How long each feature is worked on before the next one starts, in milliseconds. */
 const TURN = 5600;
 /** How far a card is lifted: the one being written, and those next in line. */
 const LIFT = [86, 34];
@@ -21,7 +21,21 @@ const drawn = cards.map(({ id, box }) => ({
 }));
 const reaches = scenes.map(({ active }) => reach(active));
 
-/** The live map: agents take turns, and each change runs down the lines. */
+/** Hits the block to its left. The end of the handle is at 0, 0. */
+function Hammer() {
+  return (
+    <g className="hammer">
+      <path d="M-22 1H-8" />
+      <path className="spark" d="M-21 -2L-26 -3M-20 -6L-24 -9M-17 -10L-19 -14" />
+      <g className="swing">
+        <path className="handle" d="M0 0V-12" />
+        <path className="head" d="M-6 -11V-17H3L7 -11Z" />
+      </g>
+    </g>
+  );
+}
+
+/** The live map: features get built in turn, and each change runs down the lines. */
 export function MapScene() {
   const [turn, setTurn] = useState(0);
   const box = useRef<HTMLDivElement>(null);
@@ -45,7 +59,7 @@ export function MapScene() {
     };
   }, []);
 
-  const { agent, active, agentTag, filesTag } = scenes[turn];
+  const { feature, active, featureTag, filesTag } = scenes[turn];
   const { near, lit, files } = reaches[turn];
   const count = files === 1 ? "1 file" : `${files} files`;
   const use = files === 1 ? "uses this part" : "use this part";
@@ -56,7 +70,7 @@ export function MapScene() {
         className="iso"
         viewBox="-400 -90 950 650"
         role="img"
-        aria-label="A map of your code. An agent is writing one part, and the files that use it light up."
+        aria-label="A map of your code. One feature is being built, and the files that use it light up."
       >
         {links.map((link) => (
           <path key={link.id} className="wire" d={line(link.points)} />
@@ -124,7 +138,7 @@ export function MapScene() {
         })}
         <g key={turn} className="tags">
           {[
-            { tag: agentTag, title: agent, text: "writing the code" },
+            { tag: featureTag, title: feature, text: "building" },
             { tag: filesTag, title: count, text: use },
           ].map(({ tag, title, text }) => (
             <g key={text} textAnchor={tag.end ? "end" : undefined}>
@@ -135,12 +149,22 @@ export function MapScene() {
               <text className="soft" x={tag.at[0]} y={tag.at[1] + 20}>
                 {text}
               </text>
+              {tag === featureTag && (
+                <g
+                  transform={`translate(${tag.at[0] + (tag.end ? -78 : 92)} ${tag.at[1] + 20})`}
+                >
+                  <Hammer />
+                </g>
+              )}
             </g>
           ))}
         </g>
       </svg>
       <p className="caption" aria-hidden="true">
-        <b>{agent}</b> writing the code
+        <b>{feature}</b> building
+        <svg viewBox="-28 -20 40 23">
+          <Hammer />
+        </svg>
         <br />
         <b>{count}</b> {use}
       </p>

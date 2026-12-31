@@ -431,6 +431,53 @@ html:not([data-mode="light"]) .to-dark {
 .tags .soft {
   fill: var(--dim);
 }
+.hammer path {
+  fill: none;
+  stroke: var(--hot);
+  stroke-width: 1px;
+  stroke-linejoin: round;
+}
+.hammer .handle {
+  stroke-width: 2px;
+}
+.hammer .head {
+  fill: var(--hot);
+}
+.hammer .swing {
+  transform: rotate(-15deg);
+  transform-origin: 0 0;
+  animation: swing 0.9s infinite;
+}
+.hammer .spark {
+  opacity: 0;
+  animation: spark 0.9s infinite;
+}
+/* Lifts slowly, comes down fast, and bounces a little. */
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(-68deg);
+    animation-timing-function: ease-out;
+  }
+  12% {
+    transform: rotate(-54deg);
+    animation-timing-function: ease-in-out;
+  }
+  70% {
+    transform: rotate(18deg);
+    animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6);
+  }
+}
+@keyframes spark {
+  0%,
+  14% {
+    opacity: 1;
+  }
+  28%,
+  100% {
+    opacity: 0;
+  }
+}
 .scene[data-still] * {
   animation-play-state: paused;
 }
@@ -978,6 +1025,13 @@ dt {
     display: block;
     margin-top: 24px;
     font-size: 13px;
+  }
+  .caption svg {
+    width: 40px;
+    height: 23px;
+    margin-left: 4px;
+    vertical-align: -1px;
+    overflow: visible;
   }
   .caption b {
     color: var(--ink);

@@ -16,7 +16,7 @@ The page is rendered on the server and comes to life in the browser.
 | File | What it does |
 |------|--------------|
 | `src/lib/iso.ts` | Turns flat plates into the 3D line drawings |
-| `src/lib/map.ts` | The map in the hero: its cards, its lines, and which agent works where |
+| `src/lib/map.ts` | The map in the hero: its cards, its lines, and which feature is built where |
 | `src/lib/features.ts` | The six features: name, title, description, and `soon` for the ones that are not in the app yet |
 | `src/lib/architect.ts` | The steps of "You are the architect": what is asked, planned and built |
 

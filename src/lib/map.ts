@@ -69,32 +69,32 @@ export const links: readonly Link[] = LINKS.map(([from, to]) => {
 
 type Tag = { line: string; at: Point; end?: boolean };
 export type Scene = {
-  agent: string;
+  feature: string;
   active: string;
-  agentTag: Tag;
+  featureTag: Tag;
   filesTag: Tag;
 };
 
 const farRight: Tag = { line: "M387.9 422V484H410", at: [420, 488] };
 
-/** Who is working where. The page goes through these one by one. */
+/** What gets built where. The page goes through these one by one. */
 export const scenes: readonly Scene[] = [
   {
-    agent: "claude",
+    feature: "login",
     active: "1-2",
-    agentTag: { line: "M-69.3 121V-70H-48", at: [-38, -66] },
+    featureTag: { line: "M-69.3 121V-70H-48", at: [-38, -66] },
     filesTag: farRight,
   },
   {
-    agent: "codex",
+    feature: "checkout",
     active: "1-0",
-    agentTag: { line: "M152.4 -7V-70H174", at: [184, -66] },
+    featureTag: { line: "M152.4 -7V-70H174", at: [184, -66] },
     filesTag: farRight,
   },
   {
-    agent: "cursor",
+    feature: "search",
     active: "1-3",
-    agentTag: { line: "M-138.6 374V452H-160", at: [-170, 456], end: true },
+    featureTag: { line: "M-138.6 374V452H-160", at: [-170, 456], end: true },
     filesTag: { line: "M226.9 515H249", at: [259, 519] },
   },
 ];

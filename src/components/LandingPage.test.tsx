@@ -82,20 +82,20 @@ describe("LandingPage", () => {
     ]);
   });
 
-  it("lets the agents take turns on the map while it is in view", () => {
+  it("builds one feature after another on the map while it is in view", () => {
     render(<LandingPage />);
     const caption = document.querySelector(".caption");
     expect(caption).toHaveTextContent(
-      "claude writing the code3 files use this part",
+      "login building3 files use this part",
     );
     seen(true);
     wait(6);
     expect(caption).toHaveTextContent(
-      "codex writing the code2 files use this part",
+      "checkout building2 files use this part",
     );
     seen(false);
     wait(20);
-    expect(caption).toHaveTextContent("codex");
+    expect(caption).toHaveTextContent("checkout");
   });
 
   it("plays the plan by itself, and builds it when nobody answers", () => {
