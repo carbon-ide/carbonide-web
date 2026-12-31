@@ -13,7 +13,7 @@ const AGENTS = [
     "claude code, codex, cursor",
     "Finds the ones you have and helps you set up the rest.",
   ],
-  ["next.js only, today", "Other kinds of projects don’t open yet."],
+  ["next.js first", "Next.js projects open today. More kinds are planned."],
   ["large projects", "Folders become cards. Open one to look inside."],
   ["any line", "Pick lines in a file and send them with a question."],
 ];

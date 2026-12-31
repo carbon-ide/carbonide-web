@@ -59,7 +59,7 @@ const TITLE_BLOCK = [
   ["Project", "Carbonide"],
   ["Drawn by", "You and your agents"],
   ["License", "MIT"],
-  ["Works with", "Next.js"],
+  ["Works with", "Next.js, more planned"],
 ];
 
 /** The penguin as a measured drawing, with a title block below it. */
