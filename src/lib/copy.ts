@@ -1,3 +1,4 @@
+export const tagline = "Visualize your agent’s work, in realtime";
 export const githubRepoUrl = "https://github.com/carbon-ide/carbonide-app";
 
 export const installLines = [

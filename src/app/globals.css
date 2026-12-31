@@ -9,19 +9,17 @@
   --line: light-dark(#dadada, #2a2a2a);
   --wire: light-dark(#b0b0b0, #4a4a4a);
   --hair: 1px;
-  /* The second tone of the logo. */
+  --thin: 1px;
+  /* Graph paper: there when you look for it. */
+  --paper: light-dark(#ececec, #1a1a1a);
+  /* The shaded side of a bright plate. */
   --fold: light-dark(#8a8a8a, #7a7a7a);
-  --edge-of-penguin: light-dark(#6a6a6a, #6a6a6a);
-  /* The faces of the ice, from bright to faint. */
-  --body: light-dark(#333333, #c8c8c8);
-  --s1: light-dark(#777777, #7a7a7a);
-  --s2: light-dark(#999999, #585858);
-  --s3: light-dark(#bdbdbd, #3e3e3e);
 }
 /* Sharp screens can draw half a pixel, which needs a stronger colour. */
 @media (min-resolution: 2dppx) {
   :root {
     --hair: 0.5px;
+    --thin: 0.75px;
     --line: light-dark(#bcbcbc, #444444);
     --wire: light-dark(#8c8c8c, #707070);
   }
@@ -174,6 +172,49 @@ footer::before {
     var(--cross) calc(100% - 6px) 50% / var(--hair) 13px no-repeat;
 }
 
+/* The border of the sheet: numbers along the top, letters down the sides. */
+.defs {
+  position: absolute;
+}
+.defs path {
+  fill: none;
+  stroke: var(--line);
+}
+.zones {
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  left: 50%;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: calc(100% - 2 * var(--edge));
+  max-width: var(--frame);
+  height: var(--edge-y);
+  translate: -50% 0;
+  color: var(--off);
+  font-size: 10px;
+  line-height: var(--edge-y);
+  text-align: center;
+}
+.zones span + span {
+  border-left: var(--hair) solid var(--line);
+}
+section::before,
+section::after {
+  --width: min(100% - 2 * var(--edge), var(--frame));
+  content: attr(data-zone);
+  position: absolute;
+  top: 50%;
+  left: calc(50% - var(--width) / 2 - var(--edge));
+  width: var(--edge);
+  color: var(--off);
+  font-size: 10px;
+  text-align: center;
+}
+section::after {
+  left: calc(50% + var(--width) / 2);
+}
+
 .bar {
   display: flex;
   align-items: center;
@@ -260,139 +301,241 @@ html:not([data-mode="light"]) .to-dark {
   margin-top: 36px;
 }
 .intro .lead {
-  max-width: 27em;
+  font-size: 16px;
+  text-wrap: balance;
 }
-.ice-box {
-  container-type: inline-size;
+
+/* The line drawings, in the hero and the features */
+.iso {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.iso path {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: var(--thin);
+  stroke-linejoin: round;
+}
+.iso .columns path,
+.sheet .columns path {
+  stroke: var(--wire);
+}
+.columns text {
+  fill: var(--off);
+  font-size: 13px;
+}
+.iso .top {
+  fill: var(--bg);
+}
+.iso .side {
+  fill: var(--pan);
+}
+.iso .floor,
+.iso .post {
+  stroke: var(--off);
+  stroke-dasharray: 3 4;
+}
+.iso .bar-line {
+  stroke: var(--off);
+}
+.iso .on > path,
+.iso .on .side,
+.iso .on .top,
+.iso .on .bar-line,
+.iso .wire.on {
+  stroke: var(--hot);
+}
+.iso .hi .top {
+  fill: var(--ink);
+  stroke: var(--hot);
+}
+.iso .hi .side {
+  fill: var(--dim);
+  stroke: var(--hot);
+}
+.iso .hi .far {
+  fill: var(--fold);
+}
+.iso .hi .bar-line {
+  stroke: var(--bg);
+}
+.iso .plan .top,
+.iso .wire.plan {
+  fill: none;
+  stroke: var(--off);
+  stroke-dasharray: 4 4;
+}
+.iso .sheet-line {
+  stroke: var(--off);
+}
+
+/* The live map. A change starts at one card and moves on, --step by --step. */
+.scene {
+  --wait: calc(var(--step) * 0.55s);
   margin-right: calc(var(--pad) * -0.52);
 }
-/* Everything in the scene is placed in em, so one size scales all of it. */
-.ice {
-  position: relative;
-  width: 82.5em;
-  height: 59.2em;
-  margin: 0 auto;
-  font-size: min(calc(100cqw / 82.5), calc((100svh - 230px) / 59.2), 15px);
-  line-height: calc(13em / 12);
-  color: var(--off);
-  user-select: none;
+.scene .iso {
+  max-height: calc(100svh - 230px);
 }
-.ice pre {
-  line-height: calc(13em / 12);
+.scene .card,
+.scene .flow,
+.scene .dot {
+  --wait: calc(var(--step) * 0.55s);
 }
-.ice > pre,
-.ice li {
-  position: absolute;
-  left: calc(var(--x) * 1em);
-  top: calc(var(--y) * 1em);
+.scene .card path {
+  transition:
+    fill 0.6s var(--wait),
+    stroke 0.6s var(--wait),
+    opacity 0.6s var(--wait);
 }
-.ice .h {
-  color: var(--dim);
+.scene .body {
+  transform: translateY(calc(var(--lift) * -1px));
+  transition: transform 0.9s var(--wait) cubic-bezier(0.3, 0, 0.1, 1);
 }
-.ice .lb,
-.ice .k {
-  color: var(--hot);
+.scene .card .post {
+  transform: scaleY(calc(var(--lift) / 86));
+  transform-origin: 0 0;
+  transition:
+    transform 0.9s var(--wait) cubic-bezier(0.3, 0, 0.1, 1),
+    opacity 0.6s var(--wait);
 }
-.ice .pb {
-  color: var(--body);
-}
-.ice .s1 {
-  color: var(--s1);
-}
-.ice .s2,
-.chip {
-  color: var(--s2);
-}
-.ice .s3,
-.ice .o,
-.ripple {
-  color: var(--s3);
-}
-.ice .pl {
-  color: var(--dim);
-}
-.home {
-  position: absolute;
-  left: 19em;
-  top: calc(305em / 12 - 11 * 13em / 12);
-  padding-top: calc(11 * 13em / 12);
-}
-.home .penguin {
-  position: absolute;
-  left: 13.8em;
-  top: 0;
-}
-.ice li {
-  z-index: 1;
-}
-.ice li button {
-  display: block;
-  border: 0;
-  background: none;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.ice li .h,
-.ice li .s1,
-.ice li .s2,
-.ice li .s3,
-.ice li .pl {
-  transition: color 0.25s;
-}
-.ice .open .h,
-.ice .open .pl {
-  color: var(--hot);
-}
-.ice .open .s1,
-.ice .open .s2,
-.ice .open .s3 {
-  color: var(--dim);
-}
-.note {
-  position: absolute;
-  left: calc(var(--note-x) * 1em);
-  top: calc(var(--note-y) * 1em);
-  color: var(--ink);
-  line-height: calc(20em / 12);
-  white-space: pre;
+.scene .floor,
+.scene .post {
   opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s;
 }
-.open .note {
+.scene .up .floor,
+.scene .up .post {
+  stroke: var(--off);
   opacity: 1;
 }
-@keyframes drift {
+.scene .bar-line:last-child {
+  opacity: 0;
+}
+.scene .hi .bar-line {
+  stroke-dasharray: var(--len);
+  animation: write 2.8s calc(0.5s + var(--i) * 0.35s) ease-in-out infinite both;
+}
+.scene .hi .bar-line:last-child {
+  opacity: 1;
+}
+@keyframes write {
+  from {
+    stroke-dashoffset: var(--len);
+  }
+  35%,
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
   to {
-    translate: var(--drift-x) var(--drift-y);
+    stroke-dashoffset: 0;
+    opacity: 0;
   }
 }
-@keyframes bob {
-  to {
-    translate: 0 0.5em;
+.scene .flow {
+  stroke: var(--hot);
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+  opacity: 0;
+  transition:
+    opacity 0.5s,
+    stroke-dashoffset 0s 0.5s;
+}
+.scene .flow.on {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset 0.8s var(--wait) ease-out;
+}
+.iso .dot {
+  fill: var(--hot);
+  stroke: none;
+  opacity: 0;
+}
+.scene .dot {
+  animation: travel 2.2s calc(0.8s + var(--wait)) linear infinite;
+}
+@keyframes travel {
+  0% {
+    transform: translate(var(--x0), var(--y0));
+    opacity: 1;
+  }
+  33% {
+    transform: translate(var(--x1), var(--y1));
+  }
+  66% {
+    transform: translate(var(--x2), var(--y2));
+  }
+  100% {
+    transform: translate(var(--x3), var(--y3));
+    opacity: 1;
   }
 }
-@keyframes ripple {
-  to {
-    translate: 0.9em 0;
-    opacity: 0.45;
+.tags {
+  animation: appear 0.6s 0.7s ease-out both;
+}
+.tags path {
+  stroke: var(--off);
+}
+.tags text {
+  fill: var(--hot);
+  font-size: 12px;
+}
+.tags .soft {
+  fill: var(--dim);
+}
+.hammer path {
+  fill: none;
+  stroke: var(--hot);
+  stroke-width: 1px;
+  stroke-linejoin: round;
+}
+.hammer .handle {
+  stroke-width: 2px;
+}
+.hammer .head {
+  fill: var(--hot);
+}
+.hammer .swing {
+  transform: rotate(-15deg);
+  transform-origin: 0 0;
+  animation: swing 0.9s infinite;
+}
+.hammer .spark {
+  opacity: 0;
+  animation: spark 0.9s infinite;
+}
+/* Lifts slowly, comes down fast, and bounces a little. */
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(-68deg);
+    animation-timing-function: ease-out;
+  }
+  12% {
+    transform: rotate(-54deg);
+    animation-timing-function: ease-in-out;
+  }
+  70% {
+    transform: rotate(18deg);
+    animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6);
   }
 }
-.ice li {
-  animation: drift var(--time) ease-in-out infinite alternate;
+@keyframes spark {
+  0%,
+  14% {
+    opacity: 1;
+  }
+  28%,
+  100% {
+    opacity: 0;
+  }
 }
-.ice li.open {
+.scene[data-still] * {
   animation-play-state: paused;
 }
-.home {
-  animation: bob 6s ease-in-out infinite alternate;
-}
-.chip {
-  animation: bob 5s var(--late) ease-in-out infinite alternate;
-}
-.ripple {
-  animation: ripple 4s var(--late) ease-in-out infinite alternate;
+.caption {
+  display: none;
 }
 
 /* The line at the foot of the hero */
@@ -449,6 +592,250 @@ html:not([data-mode="light"]) .to-dark {
   margin-top: 8px;
 }
 
+/* What you get */
+#features > .in {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 0;
+}
+#features h2 {
+  padding: clamp(32px, 6svh, 60px) var(--pad);
+  font-size: 32px;
+}
+.features {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+}
+.features li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(12px, 2.4svh, 24px);
+  padding: 16px 44px;
+  border: solid var(--line);
+  border-width: var(--hair) 0 0 var(--hair);
+}
+.features li:nth-child(3n + 1) {
+  padding-left: var(--pad);
+  border-left: 0;
+}
+.features li::before,
+.features li:nth-child(3n)::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -7px;
+  left: -7px;
+  width: 13px;
+  height: 13px;
+  background:
+    linear-gradient(var(--off), var(--off)) center / 100% var(--hair) no-repeat,
+    linear-gradient(var(--off), var(--off)) center / var(--hair) 100% no-repeat;
+}
+.features li:nth-child(3n)::after {
+  right: -7px;
+  left: auto;
+}
+.features .iso {
+  height: clamp(120px, 21svh, 220px);
+}
+.figure {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  color: var(--off);
+  font-size: 11px;
+}
+.features .name {
+  font-size: 13px;
+}
+/* The small motions of the drawings. They all share one loop, and every
+   drawing looks right standing still too. */
+.features .iso {
+  --loop: 6.3s;
+  --ease: cubic-bezier(0.4, 0, 0.1, 1);
+}
+.features .fall {
+  animation: fall var(--loop) var(--late, 0s) var(--ease) infinite;
+}
+.features .shrink {
+  transform-origin: 0 0;
+  animation: shrink var(--loop) var(--late, 0s) var(--ease) infinite;
+}
+.features .infrastructure {
+  --late: 1.4s;
+}
+.features .source {
+  --late: 2.8s;
+}
+@keyframes fall {
+  0%,
+  25%,
+  90%,
+  100% {
+    transform: none;
+  }
+  45%,
+  70% {
+    transform: translateY(var(--fall));
+  }
+}
+@keyframes shrink {
+  0%,
+  25%,
+  90%,
+  100% {
+    transform: none;
+  }
+  45%,
+  70% {
+    transform: scaleY(var(--short));
+  }
+}
+.features .hop {
+  animation: hop var(--loop) var(--wait) ease-in-out infinite;
+}
+.features .hop.often {
+  animation: hop-often calc(var(--loop) / 3) var(--wait) ease-in-out infinite;
+}
+@keyframes hop {
+  0%,
+  16%,
+  100% {
+    transform: none;
+  }
+  6% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes hop-often {
+  0%,
+  40%,
+  100% {
+    transform: none;
+  }
+  16% {
+    transform: translateY(-7px);
+  }
+}
+.features .dot {
+  animation: send var(--loop) var(--wait) linear infinite;
+}
+@keyframes send {
+  0% {
+    transform: translate(var(--x0), var(--y0));
+    opacity: 1;
+  }
+  7% {
+    transform: translate(var(--x1), var(--y1));
+  }
+  15% {
+    transform: translate(var(--x2), var(--y2));
+  }
+  22% {
+    transform: translate(var(--x3), var(--y3));
+    opacity: 1;
+  }
+  22.1%,
+  100% {
+    transform: translate(var(--x3), var(--y3));
+    opacity: 0;
+  }
+}
+.features .turn .top {
+  animation: turn-top var(--loop) var(--wait) infinite;
+}
+.features .turn .bar-line {
+  animation: turn-bar var(--loop) var(--wait) infinite;
+}
+@keyframes turn-top {
+  5%,
+  25% {
+    fill: var(--ink);
+  }
+  33% {
+    fill: var(--bg);
+  }
+}
+@keyframes turn-bar {
+  5%,
+  25% {
+    stroke: var(--bg);
+  }
+  33% {
+    stroke: var(--hot);
+  }
+}
+.features .planned {
+  animation: planned var(--loop) infinite;
+}
+.features .built {
+  opacity: 0;
+  animation: built var(--loop) infinite;
+}
+.features .land {
+  animation:
+    built var(--loop) infinite,
+    land var(--loop) var(--ease) infinite;
+}
+@keyframes planned {
+  0%,
+  48%,
+  100% {
+    opacity: 1;
+  }
+  58%,
+  90% {
+    opacity: 0;
+  }
+}
+@keyframes built {
+  0%,
+  48%,
+  94%,
+  100% {
+    opacity: 0;
+  }
+  58%,
+  86% {
+    opacity: 1;
+  }
+}
+@keyframes land {
+  0%,
+  56% {
+    transform: translateY(-20px);
+  }
+  68%,
+  100% {
+    transform: none;
+  }
+}
+.soon {
+  margin-left: 12px;
+  padding: 2px 7px;
+  border: var(--hair) solid var(--line);
+  border-radius: 5px;
+  color: var(--off);
+  font-size: 11px;
+}
+.features h3 {
+  margin: 8px 0;
+  color: var(--ink);
+  font-size: clamp(17px, 1.16vw, 20px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.features h3 + p {
+  font-size: clamp(14px, 0.87vw, 15px);
+  line-height: 1.65;
+}
+
 /* You are the architect */
 #architect > .in,
 #agents > .in,
@@ -475,6 +862,8 @@ html:not([data-mode="light"]) .to-dark {
 .map {
   position: relative;
   flex: none;
+  /* Room for the column names above the cards. */
+  padding-top: calc(40 * var(--u));
 }
 .sheet {
   position: relative;
@@ -737,11 +1126,60 @@ dt {
   content: "$ ";
   color: var(--off);
 }
-.mascot {
+.drawing {
   flex: none;
-  width: 150px;
-  height: 150px;
-  margin-right: 60px;
+  width: min(100%, 440px);
+  border: var(--hair) solid var(--line);
+}
+.drawing svg {
+  display: block;
+  width: 100%;
+  background:
+    linear-gradient(var(--paper) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, var(--paper) 1px, transparent 1px) 0 0 / 22px 22px;
+}
+.drawing path {
+  fill: none;
+  stroke-width: var(--thin);
+  vector-effect: non-scaling-stroke;
+}
+.drawing .axis {
+  stroke: var(--wire);
+  stroke-dasharray: 14 4 3 4;
+}
+.drawing .lines path {
+  fill: var(--bg);
+  stroke: var(--ink);
+}
+.drawing .eyes {
+  fill: var(--ink);
+}
+.drawing .size path {
+  stroke: var(--off);
+}
+.drawing text {
+  fill: var(--off);
+  font-size: 6.5px;
+}
+.drawing dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  font-size: 12px;
+}
+.drawing dl div {
+  display: block;
+  padding: 10px 14px;
+}
+.drawing dl div:nth-child(odd) {
+  border-right: var(--hair) solid var(--line);
+}
+.drawing dt {
+  color: var(--off);
+  font-size: 10px;
+}
+.drawing dd {
+  color: var(--ink);
 }
 
 /* A laptop: a narrower chat leaves room to read the map. */
@@ -760,11 +1198,8 @@ dt {
     grid-template: auto auto auto / minmax(0, 1fr);
     padding-top: 72px;
   }
-  .ice-box {
-    margin: 48px calc(var(--pad) * -0.6) 40px;
-  }
-  .ice {
-    font-size: min(calc(100cqw / 82.5), 13px);
+  .scene {
+    margin: 48px 0 40px;
   }
   .shell {
     flex-wrap: wrap;
@@ -795,6 +1230,20 @@ dt {
   }
 }
 @media (max-width: 1199px) {
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .features li:nth-child(n) {
+    padding: 48px 32px;
+    border-left-width: var(--hair);
+  }
+  .features li:nth-child(odd) {
+    padding-left: var(--pad);
+    border-left: 0;
+  }
+  .features li:nth-child(3n)::after {
+    display: none;
+  }
   #agents > .two {
     grid-template-columns: minmax(0, 560px);
     gap: 96px;
@@ -817,7 +1266,10 @@ dt {
   .in::after,
   header::before,
   footer::before,
-  footer::after {
+  footer::after,
+  section::before,
+  section::after,
+  .zones {
     display: none;
   }
   .bar {
@@ -834,49 +1286,40 @@ dt {
     padding-top: 88px;
     padding-bottom: 88px;
   }
-  /* The big piece on top, then the features float down in a zigzag. */
-  .ice-box {
-    margin: 56px 0 32px;
+  .scene {
+    margin: 48px 0 32px;
   }
-  .ice {
-    width: auto;
-    max-width: 440px;
-    height: auto;
-    font-size: 11px;
+  /* The drawing is small here, so its lines need more weight. */
+  .scene .iso path {
+    stroke-width: 1.6px;
   }
-  .ice > pre {
+  /* The labels on the drawing would be too small to read here. */
+  .tags,
+  .scene .columns {
     display: none;
   }
-  .home {
-    position: relative;
-    left: 0;
-    top: 0;
-    width: max-content;
-    font-size: min(calc(100cqw / 51), 9px);
-  }
-  .ice ul {
-    margin-top: 24px;
-  }
-  .ice li {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: max-content;
-    max-width: 100%;
-    padding: 6px 0;
-  }
-  .ice li:nth-child(even) {
-    margin-left: auto;
-  }
-  /* The note opens in its own row, so it never covers another piece. */
-  .note {
-    position: static;
-    display: none;
-    padding: 6px 0 10px 1.2em;
-    font-size: 12px;
-  }
-  .open .note {
+  .caption {
     display: block;
+    margin-top: 24px;
+    font-size: 13px;
+  }
+  .caption svg {
+    width: 40px;
+    height: 23px;
+    margin-left: 4px;
+    vertical-align: -1px;
+    overflow: visible;
+  }
+  .caption b {
+    color: var(--ink);
+    font-weight: 400;
+  }
+  #features h2 {
+    padding: 88px 20px 40px;
+    font-size: 24px;
+  }
+  .features li::before {
+    display: none;
   }
   .shell {
     padding-bottom: 32px;
@@ -895,7 +1338,7 @@ dt {
   }
   .map {
     margin: 0 -20px;
-    padding: 28px 20px;
+    padding: 72px 20px 28px;
     overflow: hidden;
   }
   .sheet {
@@ -925,10 +1368,17 @@ dt {
     flex-direction: column;
     align-items: flex-start;
   }
-  .mascot {
-    width: 110px;
-    height: 110px;
-    margin: 0;
+}
+@media (max-width: 640px) {
+  .bar a[href="#features"] {
+    display: none;
+  }
+  .features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .features li:nth-child(n) {
+    padding: 40px 20px;
+    border-left: 0;
   }
 }
 @media (pointer: coarse) {

@@ -24,7 +24,7 @@ import { onPlayArchitect } from "@/lib/page";
 
 let GRID = "";
 for (let x = -58; x < 1060; x += 141)
-  for (let y = -24; y < 560; y += 104)
+  for (let y = 80; y < 560; y += 104)
     GRID += `M${x - 3} ${y}h6M${x} ${y - 3}v6`;
 
 function Rows({ rows }: { rows: Row[] }) {
@@ -195,6 +195,20 @@ export function Architect() {
         <div className="sheet">
           <svg viewBox="0 0 1010 480" aria-hidden="true">
             <path className="grid" d={GRID} />
+            {["pages", "components", "functions", "data"].map((name, i) => {
+              const x = i * 282;
+              const end = x + CARD.width;
+              return (
+                <g key={name} className="columns">
+                  <path
+                    d={`M${x} -12V-42M${end} -12V-42M${x - 8} -36H${end + 8}M${x - 4} -32L${x + 4} -40M${end - 4} -32L${end + 4} -40`}
+                  />
+                  <text x={x + CARD.width / 2} y="-48" textAnchor="middle">
+                    {name}
+                  </text>
+                </g>
+              );
+            })}
             {lines.map(({ id, state, path }) => (
               <path key={id} className={state} d={path} />
             ))}
@@ -215,7 +229,7 @@ export function Architect() {
               <b>{name}</b>
               <span>
                 {state === "work"
-                  ? "Writing the code"
+                  ? "Building"
                   : state === "wait"
                     ? "Waiting"
                     : about}

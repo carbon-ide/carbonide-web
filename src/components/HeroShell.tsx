@@ -11,7 +11,7 @@ import { installCommands } from "@/lib/copy";
 import { features } from "@/lib/features";
 import { playArchitect, switchMode } from "@/lib/page";
 
-const HELP = `features  what the ice stands for
+const HELP = `features  what you get
 plan      watch a feature get planned
 agents    what works with it
 install   how to get it

@@ -1,9 +1,13 @@
+/** The small version of the mark, without the six hexagons, and the name. */
 export function Logo() {
   return (
     <>
-      <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M8 32L30 8H56L45 20H35L24 32Z" fill="currentColor" />
-        <path d="M8 32L30 56H56L45 44H35L24 32Z" fill="var(--fold)" />
+      <svg width="20" height="20" viewBox="0 0 90 90" aria-hidden="true">
+        <path
+          d="M0 0L90 0L90 90L0 90ZM7 7L83 7L83 83L7 83ZM70.11 30.5L45 16L19.89 30.5L19.89 59.5L45 74L70.11 59.5L57.56 52.25L45 59.5L32.44 52.25L32.44 37.75L45 30.5L57.56 37.75Z"
+          fill="currentColor"
+          fillRule="evenodd"
+        />
       </svg>
       <svg width="107" height="24" viewBox="0 0 446 100" aria-hidden="true">
         <path
