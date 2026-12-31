@@ -135,6 +135,9 @@ describe("LandingPage", () => {
   it("skips the motion when the visitor asked for less of it", () => {
     calm = true;
     render(<LandingPage />);
+    // The links to the docs load that page ahead of time, on a short timer of their own.
+    wait(1);
+    expect(vi.getTimerCount()).toBe(0);
     press("Yes, build it");
     expect(screen.getByText("Your saved page is ready.")).toBeVisible();
     expect(vi.getTimerCount()).toBe(0);

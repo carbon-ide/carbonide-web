@@ -6,7 +6,7 @@ The app itself is in [`carbonide-app`](https://github.com/carbon-ide/carbonide-a
 
 ## Stack
 
-Next.js App Router, TypeScript, one plain stylesheet (`src/app/globals.css`). No Tailwind.
+Next.js App Router, TypeScript, plain stylesheets (`src/app/globals.css`, and `src/app/docs/docs.css` for the docs). No Tailwind.
 
 The page is rendered on the server and comes to life in the browser.
 
@@ -17,8 +17,23 @@ The page is rendered on the server and comes to life in the browser.
 | `src/lib/features.ts` | The six features: name, title, description, and `soon` for the ones that are not in the app yet |
 | `src/components/Blueprint.tsx` | The drafting marks: border numbers, floor grid, and the penguin with its title block |
 | `src/lib/architect.ts` | The steps of "You are the architect": what is asked, planned and built |
+| `src/components/SiteLinks.tsx` | The links in the header and the footer, for the landing page and the docs |
 
 When a feature marked `soon` ships, remove the mark in `features.ts` and, for the preview, next to the heading of the architect part.
+
+## Docs
+
+The docs at `/docs` are Markdown files in `content/docs`, one for each topic. They become static pages when the site is built.
+
+| File | What it does |
+|------|--------------|
+| `content/docs/*.md` | The text: a title, one paragraph that sums the page up, then the rest |
+| `src/lib/docs.ts` | The order and the names in the sidebar, and the search |
+| `src/lib/docs-content.ts` | Reads the Markdown and collects what the search looks through |
+| `src/components/docs/Markdown.tsx` | Turns the Markdown into the page |
+| `src/components/docs/Figures.tsx` | The drawings. `![Caption](figure:map)` shows the one called `map` |
+
+To add a page, write the file and add it to `docsGroups` in `docs.ts`. Link to other pages by file name, such as `the-map.md#large-projects`, so the links work on GitHub too. `npm test` checks that every page is in the sidebar and that every link leads somewhere.
 
 ## Develop
 

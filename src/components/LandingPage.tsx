@@ -7,6 +7,7 @@ import { HeroShell } from "./HeroShell";
 import { Logo } from "./Logo";
 import { MapScene } from "./MapScene";
 import { ModeButton } from "./ModeButton";
+import { SiteLinks } from "./SiteLinks";
 
 const AGENTS = [
   [
@@ -18,17 +19,6 @@ const AGENTS = [
   ["any line", "Pick lines in a file and send them with a question."],
 ];
 
-function Links() {
-  return (
-    <>
-      <a href="#features">features</a>
-      <a href="#architect">architect</a>
-      <a href="#agents">agents</a>
-      <a href={githubRepoUrl}>github</a>
-    </>
-  );
-}
-
 export function LandingPage() {
   return (
     <>
@@ -39,7 +29,7 @@ export function LandingPage() {
           <a className="logo" href="#top" aria-label="Carbonide">
             <Logo />
           </a>
-          <Links />
+          <SiteLinks from="landing" />
           <ModeButton />
         </nav>
       </header>
@@ -158,7 +148,7 @@ export function LandingPage() {
           <span className="logo">
             <Logo />
           </span>
-          <Links />
+          <SiteLinks from="landing" />
         </div>
       </footer>
     </>
