@@ -1,11 +1,8 @@
 # carbonide-web
 
-Marketing landing (and future cloud surface) for [Carbonide](https://carbonide.dev).
+The website of [Carbonide](https://github.com/carbon-ide/carbonide-app), a desktop app that draws your Next.js project as a map. It is live at [carbonide.dev](https://carbonide.dev).
 
-| Surface | Repo |
-|---------|------|
-| Open-source IDE | [`carbonide`](https://github.com/carbon-ide/carbonide) (and sister crates) |
-| Landing / cloud web | **this repo** → [carbonide.dev](https://carbonide.dev) |
+The app itself is in [`carbonide-app`](https://github.com/carbon-ide/carbonide-app). To report a problem with the app, use the issues there.
 
 ## Stack
 
