@@ -11,13 +11,20 @@ import { features } from "@/lib/features";
 import { LandingPage } from "./LandingPage";
 
 let calm = false;
-let seen: (inView: boolean) => void;
+const watchers = new Set<(inView: boolean) => void>();
+const seen = (inView: boolean) =>
+  act(() => watchers.forEach((tell) => tell(inView)));
 class Observer {
+  tell: (inView: boolean) => void;
   constructor(tell: (entries: { isIntersecting: boolean }[]) => void) {
-    seen = (isIntersecting) => act(() => tell([{ isIntersecting }]));
+    this.tell = (isIntersecting) => tell([{ isIntersecting }]);
   }
-  observe() {}
-  disconnect() {}
+  observe() {
+    watchers.add(this.tell);
+  }
+  disconnect() {
+    watchers.delete(this.tell);
+  }
 }
 
 const type = (command: string) => {
@@ -62,13 +69,12 @@ describe("LandingPage", () => {
       expect(document.querySelector(link.getAttribute("href")!)).not.toBeNull();
   });
 
-  it("has a piece of ice per feature and says which ones come later", () => {
+  it("shows every feature without hovering, and which ones come later", () => {
     render(<LandingPage />);
-    for (const { name, soon, note } of features) {
-      const ice = screen.getByRole("button", {
-        name: soon ? `${name}, soon` : name,
-      });
-      expect(ice).toHaveAccessibleDescription(note);
+    for (const { name, title, about, soon } of features) {
+      const part = screen.getByRole("heading", { name: title }).closest("li")!;
+      expect(part).toHaveTextContent(soon ? `${name}soon` : name);
+      expect(part).toHaveTextContent(about.join(" "));
     }
     expect(features.filter(({ soon }) => soon).map(({ id }) => id)).toEqual([
       "preview",
@@ -76,21 +82,20 @@ describe("LandingPage", () => {
     ]);
   });
 
-  it("opens one note at a time by touch, and closes it again", () => {
+  it("lets the agents take turns on the map while it is in view", () => {
     render(<LandingPage />);
-    const tap = (name: string) => {
-      const ice = screen.getByRole("button", { name });
-      fireEvent.pointerDown(ice, { pointerType: "touch" });
-      fireEvent.click(ice);
-      return ice;
-    };
-    const source = tap("Open source");
-    expect(source).toHaveAttribute("aria-expanded", "true");
-    const context = tap("Human context");
-    expect(source).toHaveAttribute("aria-expanded", "false");
-    expect(context).toHaveAttribute("aria-expanded", "true");
-    tap("Human context");
-    expect(context).toHaveAttribute("aria-expanded", "false");
+    const caption = document.querySelector(".caption");
+    expect(caption).toHaveTextContent(
+      "claude writing the code3 files use this part",
+    );
+    seen(true);
+    wait(6);
+    expect(caption).toHaveTextContent(
+      "codex writing the code2 files use this part",
+    );
+    seen(false);
+    wait(20);
+    expect(caption).toHaveTextContent("codex");
   });
 
   it("plays the plan by itself, and builds it when nobody answers", () => {

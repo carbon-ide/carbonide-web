@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Spline_Sans_Mono } from "next/font/google";
+import { tagline } from "@/lib/copy";
 import "./globals.css";
 
 const mono = Spline_Sans_Mono({
@@ -10,7 +11,7 @@ const mono = Spline_Sans_Mono({
 
 export const metadata: Metadata = {
   title: "Carbonide",
-  description: "See every agent’s work on one live graph, as it happens.",
+  description: tagline,
   twitter: { creator: "@Lejio1" },
 };
 
