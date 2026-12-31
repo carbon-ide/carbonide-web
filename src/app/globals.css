@@ -238,7 +238,7 @@ section::after {
   width: auto;
 }
 .logo svg:first-child {
-  height: 20px;
+  height: 24px;
 }
 .logo svg:last-child {
   height: 17px;
