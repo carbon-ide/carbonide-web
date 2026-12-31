@@ -8,6 +8,7 @@ import {
   type Point,
   project,
 } from "@/lib/iso";
+import { FloorGrid } from "./Blueprint";
 
 type Look = "" | "on" | "hi" | "plan";
 
@@ -242,12 +243,22 @@ const DRAWINGS: Record<Feature["id"], readonly [view: string, art: ReactNode]> =
   source: ["-207 -18 430 220", <Sheets key="sheets" />],
 };
 
+/** Graph paper a bit larger than the drawing on it. */
+const paper = (view: string) => {
+  const [x, y, width, height] = view.split(" ").map(Number);
+  return [x - 40, y - 10, width + 80, height + 40];
+};
+
 export function Features() {
   return (
     <ul className="features">
-      {features.map(({ id, name, title, about, soon }) => (
+      {features.map(({ id, name, title, about, soon }, i) => (
         <li key={id}>
+          <span className="figure" aria-hidden="true">
+            Fig. {i + 1}
+          </span>
           <svg className={`iso ${id}`} viewBox={DRAWINGS[id][0]} aria-hidden="true">
+            <FloorGrid box={paper(DRAWINGS[id][0])} />
             {DRAWINGS[id][1]}
           </svg>
           <div>

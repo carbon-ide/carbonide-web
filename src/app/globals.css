@@ -10,9 +10,10 @@
   --wire: light-dark(#b0b0b0, #4a4a4a);
   --hair: 1px;
   --thin: 1px;
+  /* Graph paper: there when you look for it. */
+  --paper: light-dark(#ececec, #1a1a1a);
   /* The second tone of the logo. */
   --fold: light-dark(#8a8a8a, #7a7a7a);
-  --edge-of-penguin: light-dark(#6a6a6a, #6a6a6a);
 }
 /* Sharp screens can draw half a pixel, which needs a stronger colour. */
 @media (min-resolution: 2dppx) {
@@ -171,6 +172,49 @@ footer::before {
     var(--cross) calc(100% - 6px) 50% / var(--hair) 13px no-repeat;
 }
 
+/* The border of the sheet: numbers along the top, letters down the sides. */
+.defs {
+  position: absolute;
+}
+.defs path {
+  fill: none;
+  stroke: var(--line);
+}
+.zones {
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  left: 50%;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: calc(100% - 2 * var(--edge));
+  max-width: var(--frame);
+  height: var(--edge-y);
+  translate: -50% 0;
+  color: var(--off);
+  font-size: 10px;
+  line-height: var(--edge-y);
+  text-align: center;
+}
+.zones span + span {
+  border-left: var(--hair) solid var(--line);
+}
+section::before,
+section::after {
+  --width: min(100% - 2 * var(--edge), var(--frame));
+  content: attr(data-zone);
+  position: absolute;
+  top: 50%;
+  left: calc(50% - var(--width) / 2 - var(--edge));
+  width: var(--edge);
+  color: var(--off);
+  font-size: 10px;
+  text-align: center;
+}
+section::after {
+  left: calc(50% + var(--width) / 2);
+}
+
 .bar {
   display: flex;
   align-items: center;
@@ -272,6 +316,14 @@ html:not([data-mode="light"]) .to-dark {
   stroke: var(--wire);
   stroke-width: var(--thin);
   stroke-linejoin: round;
+}
+.iso .columns path,
+.sheet .columns path {
+  stroke: var(--wire);
+}
+.columns text {
+  fill: var(--off);
+  font-size: 13px;
 }
 .iso .top {
   fill: var(--bg);
@@ -592,6 +644,13 @@ html:not([data-mode="light"]) .to-dark {
 .features .iso {
   height: clamp(120px, 21svh, 220px);
 }
+.figure {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  color: var(--off);
+  font-size: 11px;
+}
 .features .name {
   font-size: 13px;
 }
@@ -804,6 +863,8 @@ html:not([data-mode="light"]) .to-dark {
 .map {
   position: relative;
   flex: none;
+  /* Room for the column names above the cards. */
+  padding-top: calc(40 * var(--u));
 }
 .sheet {
   position: relative;
@@ -1066,11 +1127,60 @@ dt {
   content: "$ ";
   color: var(--off);
 }
-.mascot {
+.drawing {
   flex: none;
-  width: 150px;
-  height: 150px;
-  margin-right: 60px;
+  width: min(100%, 440px);
+  border: var(--hair) solid var(--line);
+}
+.drawing svg {
+  display: block;
+  width: 100%;
+  background:
+    linear-gradient(var(--paper) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, var(--paper) 1px, transparent 1px) 0 0 / 22px 22px;
+}
+.drawing path {
+  fill: none;
+  stroke-width: var(--thin);
+  vector-effect: non-scaling-stroke;
+}
+.drawing .axis {
+  stroke: var(--wire);
+  stroke-dasharray: 14 4 3 4;
+}
+.drawing .lines path {
+  fill: var(--bg);
+  stroke: var(--ink);
+}
+.drawing .eyes {
+  fill: var(--ink);
+}
+.drawing .size path {
+  stroke: var(--off);
+}
+.drawing text {
+  fill: var(--off);
+  font-size: 6.5px;
+}
+.drawing dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  font-size: 12px;
+}
+.drawing dl div {
+  display: block;
+  padding: 10px 14px;
+}
+.drawing dl div:nth-child(odd) {
+  border-right: var(--hair) solid var(--line);
+}
+.drawing dt {
+  color: var(--off);
+  font-size: 10px;
+}
+.drawing dd {
+  color: var(--ink);
 }
 
 /* A laptop: a narrower chat leaves room to read the map. */
@@ -1157,7 +1267,10 @@ dt {
   .in::after,
   header::before,
   footer::before,
-  footer::after {
+  footer::after,
+  section::before,
+  section::after,
+  .zones {
     display: none;
   }
   .bar {
@@ -1182,7 +1295,8 @@ dt {
     stroke-width: 1.6px;
   }
   /* The labels on the drawing would be too small to read here. */
-  .tags {
+  .tags,
+  .scene .columns {
     display: none;
   }
   .caption {
@@ -1225,7 +1339,7 @@ dt {
   }
   .map {
     margin: 0 -20px;
-    padding: 28px 20px;
+    padding: 72px 20px 28px;
     overflow: hidden;
   }
   .sheet {
@@ -1254,11 +1368,6 @@ dt {
   #get > .in {
     flex-direction: column;
     align-items: flex-start;
-  }
-  .mascot {
-    width: 110px;
-    height: 110px;
-    margin: 0;
   }
 }
 @media (max-width: 640px) {

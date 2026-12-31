@@ -67,7 +67,12 @@ export const links: readonly Link[] = LINKS.map(([from, to]) => {
   };
 });
 
-type Tag = { line: string; at: Point; end?: boolean };
+/** What each column of the map holds, and where it sits on the floor. */
+export const columns = ["pages", "components", "functions", "data"].map(
+  (name, column) => ({ name, x: left(column), width: W }),
+);
+
+type Tag = { line: string; at: Point };
 export type Scene = {
   feature: string;
   active: string;
@@ -93,8 +98,8 @@ export const scenes: readonly Scene[] = [
   },
   {
     feature: "search",
-    active: "1-3",
-    featureTag: { line: "M-138.6 374V452H-160", at: [-170, 456], end: true },
+    active: "0-3",
+    featureTag: { line: "M-332.5 97V20H-311", at: [-301, 24] },
     filesTag: { line: "M226.9 515H249", at: [259, 519] },
   },
 ];

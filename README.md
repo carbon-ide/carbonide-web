@@ -18,6 +18,7 @@ The page is rendered on the server and comes to life in the browser.
 | `src/lib/iso.ts` | Turns flat plates into the 3D line drawings |
 | `src/lib/map.ts` | The map in the hero: its cards, its lines, and which feature is built where |
 | `src/lib/features.ts` | The six features: name, title, description, and `soon` for the ones that are not in the app yet |
+| `src/components/Blueprint.tsx` | The drafting marks: border numbers, floor grid, and the penguin with its title block |
 | `src/lib/architect.ts` | The steps of "You are the architect": what is asked, planned and built |
 
 When a feature marked `soon` ships, remove the mark in `features.ts` and, for the preview, next to the heading of the architect part.

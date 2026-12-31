@@ -2,7 +2,8 @@
 
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { bars, faces, length, line } from "@/lib/iso";
-import { cards, links, reach, scenes } from "@/lib/map";
+import { cards, columns, links, reach, scenes } from "@/lib/map";
+import { FLOOR, FloorGrid } from "./Blueprint";
 
 /** How long each feature is worked on before the next one starts, in milliseconds. */
 const TURN = 5600;
@@ -68,10 +69,23 @@ export function MapScene() {
     <div className="scene" ref={box}>
       <svg
         className="iso"
-        viewBox="-400 -90 950 650"
+        viewBox="-440 -90 990 690"
         role="img"
         aria-label="A map of your code. One feature is being built, and the files that use it light up."
       >
+        <FloorGrid box={[-520, -90, 1180, 760]} />
+        <g className="columns" transform={FLOOR}>
+          {columns.map(({ name, x, width }) => (
+            <g key={name}>
+              <path
+                d={`M${x} 462V508M${x + width} 462V508M${x - 8} 500H${x + width + 8}M${x - 5} 495L${x + 5} 505M${x + width - 5} 495L${x + width + 5} 505`}
+              />
+              <text x={x + width / 2} y="522" textAnchor="middle">
+                {name}
+              </text>
+            </g>
+          ))}
+        </g>
         {links.map((link) => (
           <path key={link.id} className="wire" d={line(link.points)} />
         ))}
@@ -141,7 +155,7 @@ export function MapScene() {
             { tag: featureTag, title: feature, text: "building" },
             { tag: filesTag, title: count, text: use },
           ].map(({ tag, title, text }) => (
-            <g key={text} textAnchor={tag.end ? "end" : undefined}>
+            <g key={text}>
               <path d={tag.line} />
               <text x={tag.at[0]} y={tag.at[1]}>
                 {title}
@@ -151,7 +165,7 @@ export function MapScene() {
               </text>
               {tag === featureTag && (
                 <g
-                  transform={`translate(${tag.at[0] + (tag.end ? -78 : 92)} ${tag.at[1] + 20})`}
+                  transform={`translate(${tag.at[0] + 92} ${tag.at[1] + 20})`}
                 >
                   <Hammer />
                 </g>
