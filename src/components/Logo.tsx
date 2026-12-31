@@ -1,10 +1,10 @@
-/** The small version of the mark, without the six hexagons, and the name. */
+/** The mark, drawn to be sharp at 24 pixels, and the name. */
 export function Logo() {
   return (
     <>
-      <svg width="20" height="20" viewBox="0 0 90 90" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
         <path
-          d="M0 0L90 0L90 90L0 90ZM7 7L83 7L83 83L7 83ZM70.11 30.5L45 16L19.89 30.5L19.89 59.5L45 74L70.11 59.5L57.56 52.25L45 59.5L32.44 52.25L32.44 37.75L45 30.5L57.56 37.75Z"
+          d="M0 0L24 0L24 24L0 24ZM1.5 1.5L22.5 1.5L22.5 22.5L1.5 22.5ZM20.83 13L16.5 10.5L12.17 13L12.17 18L16.5 20.5L20.83 18L18.54 16.68L16.5 17.85L14.46 16.68L14.46 14.32L16.5 13.15L18.54 14.32ZM5.25 4L6.5 4.63L6.5 5.88L5.25 6.5L4 5.88L4 4.63ZM9.25 4L10.5 4.63L10.5 5.88L9.25 6.5L8 5.88L8 4.63ZM5.25 8L6.5 8.63L6.5 9.88L5.25 10.5L4 9.88L4 8.63ZM9.25 8L10.5 8.63L10.5 9.88L9.25 10.5L8 9.88L8 8.63ZM5.25 12L6.5 12.63L6.5 13.88L5.25 14.5L4 13.88L4 12.63ZM9.25 12L10.5 12.63L10.5 13.88L9.25 14.5L8 13.88L8 12.63Z"
           fill="currentColor"
           fillRule="evenodd"
         />
