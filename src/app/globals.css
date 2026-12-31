@@ -12,7 +12,7 @@
   --thin: 1px;
   /* Graph paper: there when you look for it. */
   --paper: light-dark(#ececec, #1a1a1a);
-  /* The second tone of the logo. */
+  /* The shaded side of a bright plate. */
   --fold: light-dark(#8a8a8a, #7a7a7a);
 }
 /* Sharp screens can draw half a pixel, which needs a stronger colour. */
@@ -354,8 +354,7 @@ html:not([data-mode="light"]) .to-dark {
   fill: var(--dim);
   stroke: var(--hot);
 }
-.iso .hi .far,
-.iso .hi .half {
+.iso .hi .far {
   fill: var(--fold);
 }
 .iso .hi .bar-line {

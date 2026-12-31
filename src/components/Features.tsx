@@ -8,6 +8,7 @@ import {
   type Point,
   project,
 } from "@/lib/iso";
+import { mark } from "@/lib/mark";
 import { FloorGrid } from "./Blueprint";
 
 type Look = "" | "on" | "hi" | "plan";
@@ -94,16 +95,20 @@ const Hop = ({ wait, often, children }: { wait: number; often?: boolean; childre
 
 /** The logo, as sheets on top of each other. */
 function Sheets() {
-  const upper: Point[] = [[8, 32], [30, 8], [56, 8], [45, 20], [35, 20], [24, 32]];
-  const lower: Point[] = [[8, 32], [30, 56], [56, 56], [45, 44], [35, 44], [24, 32]];
   const shape = (points: Point[], z: number) =>
-    `${line(points.map(([x, y]) => project(x * 2.9, y * 2.9, z)))}Z`;
+    `${line(points.map(([x, y]) => project(x * 1.4 + 32, y * 1.4 + 32, z)))}Z`;
   return [0, 1, 2, 3].map((i) => (
     <Fall key={i} by={i * 11}>
-      <g className={i === 3 ? "card hi" : "card"}>
-        <path className="top sheet-line" d={shape(upper, i * 15)} />
-        <path className="top sheet-line half" d={shape(lower, i * 15)} />
-      </g>
+      <path className="top sheet-line" d={shape(mark[0], i * 15)} />
+      {i === 3 && (
+        <g className="hi">
+          <path
+            className="top"
+            fillRule="evenodd"
+            d={mark.map((points) => shape(points, i * 15)).join("")}
+          />
+        </g>
+      )}
     </Fall>
   ));
 }
