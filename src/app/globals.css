@@ -396,10 +396,12 @@ html:not([data-mode="light"]) .to-dark {
   opacity: 1;
   transition: stroke-dashoffset 0.8s var(--wait) ease-out;
 }
-.scene .dot {
+.iso .dot {
   fill: var(--hot);
   stroke: none;
   opacity: 0;
+}
+.scene .dot {
   animation: travel 2.2s calc(0.8s + var(--wait)) linear infinite;
 }
 @keyframes travel {
@@ -592,6 +594,168 @@ html:not([data-mode="light"]) .to-dark {
 }
 .features .name {
   font-size: 13px;
+}
+/* The small motions of the drawings. They all share one loop, and every
+   drawing looks right standing still too. */
+.features .iso {
+  --loop: 6.3s;
+  --ease: cubic-bezier(0.4, 0, 0.1, 1);
+}
+.features .fall {
+  animation: fall var(--loop) var(--late, 0s) var(--ease) infinite;
+}
+.features .shrink {
+  transform-origin: 0 0;
+  animation: shrink var(--loop) var(--late, 0s) var(--ease) infinite;
+}
+.features .infrastructure {
+  --late: 1.4s;
+}
+.features .source {
+  --late: 2.8s;
+}
+@keyframes fall {
+  0%,
+  25%,
+  90%,
+  100% {
+    transform: none;
+  }
+  45%,
+  70% {
+    transform: translateY(var(--fall));
+  }
+}
+@keyframes shrink {
+  0%,
+  25%,
+  90%,
+  100% {
+    transform: none;
+  }
+  45%,
+  70% {
+    transform: scaleY(var(--short));
+  }
+}
+.features .hop {
+  animation: hop var(--loop) var(--wait) ease-in-out infinite;
+}
+.features .hop.often {
+  animation: hop-often calc(var(--loop) / 3) var(--wait) ease-in-out infinite;
+}
+@keyframes hop {
+  0%,
+  16%,
+  100% {
+    transform: none;
+  }
+  6% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes hop-often {
+  0%,
+  40%,
+  100% {
+    transform: none;
+  }
+  16% {
+    transform: translateY(-7px);
+  }
+}
+.features .dot {
+  animation: send var(--loop) var(--wait) linear infinite;
+}
+@keyframes send {
+  0% {
+    transform: translate(var(--x0), var(--y0));
+    opacity: 1;
+  }
+  7% {
+    transform: translate(var(--x1), var(--y1));
+  }
+  15% {
+    transform: translate(var(--x2), var(--y2));
+  }
+  22% {
+    transform: translate(var(--x3), var(--y3));
+    opacity: 1;
+  }
+  22.1%,
+  100% {
+    transform: translate(var(--x3), var(--y3));
+    opacity: 0;
+  }
+}
+.features .turn .top {
+  animation: turn-top var(--loop) var(--wait) infinite;
+}
+.features .turn .bar-line {
+  animation: turn-bar var(--loop) var(--wait) infinite;
+}
+@keyframes turn-top {
+  5%,
+  25% {
+    fill: var(--ink);
+  }
+  33% {
+    fill: var(--bg);
+  }
+}
+@keyframes turn-bar {
+  5%,
+  25% {
+    stroke: var(--bg);
+  }
+  33% {
+    stroke: var(--hot);
+  }
+}
+.features .planned {
+  animation: planned var(--loop) infinite;
+}
+.features .built {
+  opacity: 0;
+  animation: built var(--loop) infinite;
+}
+.features .land {
+  animation:
+    built var(--loop) infinite,
+    land var(--loop) var(--ease) infinite;
+}
+@keyframes planned {
+  0%,
+  48%,
+  100% {
+    opacity: 1;
+  }
+  58%,
+  90% {
+    opacity: 0;
+  }
+}
+@keyframes built {
+  0%,
+  48%,
+  94%,
+  100% {
+    opacity: 0;
+  }
+  58%,
+  86% {
+    opacity: 1;
+  }
+}
+@keyframes land {
+  0%,
+  56% {
+    transform: translateY(-20px);
+  }
+  68%,
+  100% {
+    transform: none;
+  }
 }
 .soon {
   margin-left: 12px;
