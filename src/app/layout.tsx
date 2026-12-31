@@ -11,6 +11,7 @@ const mono = Spline_Sans_Mono({
 export const metadata: Metadata = {
   title: "Carbonide",
   description: "See every change on a live map of your code, and decide what stays.",
+  twitter: { creator: "@Lejio1" },
 };
 
 export default function RootLayout({
