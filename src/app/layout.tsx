@@ -10,7 +10,7 @@ const mono = Spline_Sans_Mono({
 
 export const metadata: Metadata = {
   title: "Carbonide",
-  description: "See every change on a live map of your code, and decide what stays.",
+  description: "See every agent’s work on one live graph, as it happens.",
   twitter: { creator: "@Lejio1" },
 };
 
